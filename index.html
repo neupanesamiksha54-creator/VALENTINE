@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Rupesh 💘 From Samiksha</title>
+
+<style>
+  body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    color:#222;
+  }
+
+  .screen{
+    background:#fff;
+    width:min(720px,92vw);
+    padding:26px 22px;
+    border-radius:22px;
+    box-shadow:0 14px 40px rgba(0,0,0,.18);
+  }
+
+  .badge{
+    display:inline-block;
+    background:rgba(255,77,109,.12);
+    border:1px solid rgba(255,77,109,.22);
+    padding:8px 14px;
+    border-radius:999px;
+    font-weight:700;
+    margin-bottom:14px;
+  }
+
+  h1{margin:8px 0 10px;font-size:30px;}
+  p{margin:10px 0; color:#555; line-height:1.75; font-size:16px;}
+  .btns{margin-top:12px;}
+
+  button{
+    border:0;
+    padding:12px 20px;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    margin:7px;
+    transition: transform .08s ease;
+  }
+  button:active{transform:scale(.98);}
+  .yes{
+    background:#ff4d6d;
+    color:#fff;
+    box-shadow:0 10px 22px rgba(255,77,109,.35);
+  }
+  .no{background:#efefef;}
+  .ghost{background:#fff;border:1px solid rgba(0,0,0,.14);}
+
+  .hidden{display:none;}
+
+  .emojiBig{font-size:54px; line-height:1;}
+  .footer{margin-top:14px;font-size:13px;color:rgba(0,0,0,.55);}
+
+  /* falling hearts */
+  .heart{
+    position:fixed; top:-20px;
+    font-size:18px;
+    pointer-events:none;
+    animation: fall linear forwards;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.12));
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh); opacity:.95; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen" id="s1">
+  <div class="badge">💘 Valentine Page for <b>Rupesh</b> — from <b>Samiksha</b></div>
+  <div class="emojiBig">🐻‍❄️💞🐻‍❄️</div>
+  <h1>Will you be my Valentine?</h1>
+  <p>Say yes and I’ll give you all my love (even from miles away) 🥺❤️</p>
+
+  <div class="btns">
+    <button class="yes" onclick="go('s2')">Yes ✅</button>
+    <button class="no" id="noBtn1" onmouseover="noDance('noBtn1', 1)">No ❌</button>
+  </div>
+
+  <div class="footer">Tip: try pressing “No” 😏</div>
+</div>
+
+<!-- SCREEN 2: LONG DISTANCE MESSAGE -->
+<div class="screen hidden" id="s2">
+  <div class="badge">A letter for you 💌</div>
+  <h1>My Long-Distance Love ❤️</h1>
+
+  <p>
+    Rupesh, even though we’re not in the same place right now, you are always in my heart.
+    Distance can’t reduce what I feel — it only shows how strong our love is.
+  </p>
+
+  <p>
+    I miss you in the smallest moments: when I see couples holding hands, when I hear songs that remind me of you,
+    when I want to share my day and your name is the first thing in my mind.
+  </p>
+
+  <p>
+    But I also feel lucky… because loving you gives me peace.
+    Your voice calms me, your smile heals me, and your presence — even through a screen —
+    feels like home.
+  </p>
+
+  <p>
+    I promise you this: I will keep choosing you. On good days, on hard days,
+    and on the days when we miss each other the most. I’m not here for a moment —
+    I’m here for the long run. ❤️
+  </p>
+
+  <p><b>I love you more than distance, more than time, more than words can say. 💘</b></p>
+
+  <div class="btns">
+    <button class="ghost" onclick="go('s3')">Next ➜</button>
+    <button class="ghost" onclick="go('s1')">⬅ Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 3: HAPPY WITH ME -->
+<div class="screen hidden" id="s3">
+  <div class="badge">One more question 😌</div>
+  <h1>Are you happy with me? 😊</h1>
+  <p>(Answer honestly… my heart is listening 😭)</p>
+
+  <div class="btns">
+    <button class="yes" onclick="happyAnswer(true)">Yes 💖</button>
+    <button class="no" onclick="happyAnswer(false)">No 🥺</button>
+  </div>
+
+  <div class="btns">
+    <button class="ghost" onclick="go('s2')">⬅ Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 4: RESULT OF HAPPY QUESTION -->
+<div class="screen hidden" id="s4">
+  <div class="badge" id="happyBadge">💖</div>
+  <div class="emojiBig" id="happyEmoji">🥰</div>
+  <h1 id="happyTitle">Aww 🥺❤️</h1>
+  <p id="happyText"></p>
+
+  <div class="btns">
+    <button class="ghost" onclick="go('s5')">Next ➜</button>
+    <button class="ghost" onclick="go('s3')">⬅ Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 5: WHOLE LIFE QUESTION -->
+<div class="screen hidden" id="s5">
+  <div class="badge">Final question 😭💍</div>
+  <h1>Do you wanna spend your whole life with me? 💍</h1>
+  <p>Be careful… your answer decides my mood 🤭</p>
+
+  <div class="btns">
+    <button class="yes" onclick="lifeAnswer(true)">Yes 💍💖</button>
+    <button class="no" onclick="lifeAnswer(false)">No 😭</button>
+  </div>
+
+  <div class="btns">
+    <button class="ghost" onclick="go('s4')">⬅ Back</button>
+  </div>
+</div>
+
+<!-- SCREEN 6: FINAL RESULT -->
+<div class="screen hidden" id="s6">
+  <div class="badge" id="lifeBadge">💘</div>
+  <div class="emojiBig" id="lifeEmoji">🎉</div>
+  <h1 id="lifeTitle">Final 💖</h1>
+  <p id="lifeText"></p>
+
+  <div class="btns">
+    <button class="ghost" onclick="go('s1')">🔄 Start Again</button>
+  </div>
+
+  <div class="footer">Happy Valentine’s Day, Rupesh 💘 — Samiksha</div>
+</div>
+
+<script>
+  // Screen switch
+  function go(id){
+    ["s1","s2","s3","s4","s5","s6"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+    createHearts(18);
+  }
+
+  // TikTok-style No button messages
+  const noLines = {
+    1: ["Are you sure?", "Are you positive?", "Just think about it!", "Pleaseee 😭", "Don’t do this to me 🥺", "Try again 😏"]
+  };
+  let noCount1 = 0;
+
+  function noDance(btnId, group){
+    const btn = document.getElementById(btnId);
+    btn.style.position = "relative";
+    btn.style.left = (Math.random()*240 - 120) + "px";
+    btn.style.top  = (Math.random()*120 - 60) + "px";
+
+    // change text like TikTok
+    if(group === 1){
+      const lines = noLines[1];
+      btn.textContent = lines[noCount1 % lines.length];
+      noCount1++;
+    }
+  }
+
+  // Happy question result
+  function happyAnswer(isHappy){
+    if(isHappy){
+      document.getElementById("happyBadge").textContent = "🥰 Hehe same!";
+      document.getElementById("happyEmoji").textContent = "🥰💖✨";
+      document.getElementById("happyTitle").textContent = "Yay! That makes me so happy 😍";
+      document.getElementById("happyText").innerHTML =
+        "If you’re happy with me, I’m the happiest. 💖<br><br>" +
+        "I’ll keep loving you, supporting you, and choosing you — even from far away. ❤️";
+      createHearts(35);
+    } else {
+      document.getElementById("happyBadge").textContent = "😢 Aww…";
+      document.getElementById("happyEmoji").textContent = "😭💔";
+      document.getElementById("happyTitle").textContent = "That made me sad 🥺";
+      document.getElementById("happyText").innerHTML =
+        "If I ever made you unhappy, I’m sorry. 🥺<br><br>" +
+        "I’ll try harder, listen better, and love you the way you deserve. ❤️";
+      createHearts(15);
+    }
+    go("s4");
+  }
+
+  // Whole life result
+  function lifeAnswer(isYes){
+    if(isYes){
+      document.getElementById("lifeBadge").textContent = "💍 YESSSS!";
+      document.getElementById("lifeEmoji").textContent = "🥳💃🕺🎉💖";
+      document.getElementById("lifeTitle").textContent = "I’M JUMPINGGG WITH HAPPINESS 😭💖";
+      document.getElementById("lifeText").innerHTML =
+        "Rupesh… you just made my whole life brighter. ✨<br><br>" +
+        "<b>You are my forever.</b> I love you, I choose you, I’m proud of you — always. 💘";
+      createHearts(60);
+    } else {
+      document.getElementById("lifeBadge").textContent = "😭";
+      document.getElementById("lifeEmoji").textContent = "😭💔";
+      document.getElementById("lifeTitle").textContent = "Noooo… I’m crying 😭";
+      document.getElementById("lifeText").innerHTML =
+        "That hurts… but I’ll still keep you in my heart. 🥺<br><br>" +
+        "Even then… <b>I love you</b>. 💔";
+      createHearts(12);
+    }
+    go("s6");
+  }
+
+  // Hearts
+  function createHearts(n){
+    const emojis = ["❤️","💖","💘","💗","💕"];
+    for(let i=0;i<n;i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      h.style.left = Math.random()*100 + "vw";
+      const dur = (Math.random()*3 + 2.5);
+      h.style.animationDuration = dur + "s";
+      h.style.fontSize = (Math.random()*14 + 16) + "px";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), dur*1000 + 300);
+    }
+  }
+</script>
+
+</body>
+</html>
